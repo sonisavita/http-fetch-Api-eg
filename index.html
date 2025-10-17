@@ -1,0 +1,36 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>fetch api</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <head>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.6/axios.min.js"></script>
+    </head>
+</head>
+
+<body>
+    Linkedin
+    <div id="posts"></div>
+    <button onclick="getRecentPost()">Fetch latest posts</button>
+    <script>
+        async function getRecentPost() {
+            const response = await axios.get("https://jsonplaceholder.typicode.com/posts", {
+                headers: {
+                    "Cookie": "asdsds",
+                    "Content_Type": "application/json"
+                }
+            })   
+            fetch("asdsds",{
+                headers: {}
+            })
+            const arr = response.data;
+            for(let i = 0; i < arr.length; i++) {
+                document.getElementById("posts").innerHTML = document.getElementById("posts").innerHTML + ("<div>" + arr[i].body + "</div>"); 
+            }    
+        }
+        getRecentPost();
+    </script>
+</body>
+
+</html>
